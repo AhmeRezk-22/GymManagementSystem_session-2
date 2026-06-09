@@ -1,0 +1,32 @@
+@model IEnumerable<BookingViewModel>
+@{
+    ViewData["Title"] = "Upcoming Session Bookings";
+}
+<div class="container mt-4">
+  <header class="d-flex justify-content-between mb-4 align-items-center">
+    <div><h3 class="text-primary-color">Upcoming Session — Booked Members</h3></div>
+    <a asp-action="Index" class="btn btn-outline"><i class="bi bi-arrow-left me-1"></i>Back</a>
+  </header>
+  <div class="table-responsive">
+    <table class="table table-borderless">
+      <thead><tr><th>Member</th><th>Booked On</th><th>Action</th></tr></thead>
+      <tbody>
+        @foreach (var b in Model)
+        {
+          <tr>
+            <td><span class="fw-bold">@b.MemberName</span></td>
+            <td>@b.BookingDate.ToString("dd MMM yyyy HH:mm")</td>
+            <td>
+              <form asp-action="Cancel" method="post" class="d-inline">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="memberId" value="@b.MemberId" />
+                <input type="hidden" name="sessionId" value="@b.SessionId" />
+                <button type="submit" class="btn btn-outline-danger btn-sm">Cancel Booking</button>
+              </form>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

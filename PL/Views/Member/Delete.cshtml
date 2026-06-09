@@ -1,0 +1,31 @@
+@{
+    ViewData["Title"] = "Delete Member";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card p-5 shadow text-center">
+                <i class="bi bi-exclamation-triangle-fill text-danger display-3 mb-3"></i>
+                <p class="fs-4 text-primary-color mb-2">
+                    Are you sure you want to delete <strong>@ViewBag.MemberName</strong>?
+                </p>
+                <div class="alert alert-warning text-start" role="alert">
+                    <strong>Warning!</strong> This action cannot be undone. All member data will be permanently deleted.
+                </div>
+                <form asp-action="DeleteConfirmed" method="post" class="mt-4">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="id" value="@ViewBag.MemberId" />
+                    <div class="d-flex justify-content-between gap-3">
+                        <a asp-action="Index" class="btn btn-outline flex-fill">
+                            <i class="bi bi-x me-1"></i> No, Cancel
+                        </a>
+                        <button type="submit" class="btn btn-danger flex-fill">
+                            <i class="bi bi-trash me-1"></i> Yes, Delete
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

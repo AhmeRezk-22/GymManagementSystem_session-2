@@ -1,0 +1,48 @@
+@model IEnumerable<SessionListViewModel>
+@{
+    ViewData["Title"] = "Sessions";
+}
+@if (TempData["SuccessMessage"] is not null)
+{
+    <div id="Alert" class="alert alert-success alert-dismissible fade show"><i class="bi bi-check-circle-fill me-2"></i>@TempData["SuccessMessage"]<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
+}
+@if (TempData["ErrorMessage"] is not null)
+{
+    <div id="Alert" class="alert alert-danger alert-dismissible fade show"><i class="bi bi-exclamation-triangle-fill me-2"></i>@TempData["ErrorMessage"]<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
+}
+<div class="container">
+  <header class="d-flex justify-content-between mt-5 mb-4 align-items-center">
+    <div><h2 class="text-primary-color mb-0">Sessions</h2><p class="text-muted">Manage gym training sessions</p></div>
+    <a asp-action="Create" class="btn btn-fill fw-medium rounded-pill px-4 py-3"><i class="bi bi-plus-lg me-2"></i>Add Session</a>
+  </header>
+  <div class="row g-4">
+    @foreach (var s in Model)
+    {
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm border-0">
+          <div class="card-header bg-primary-color text-white py-3">
+            <h6 class="mb-0">@s.CategoryName</h6>
+          </div>
+          <div class="card-body">
+            <p class="text-muted small">@s.Description</p>
+            <div class="row g-2 mb-3">
+              <div class="col-6"><small class="text-muted d-block">Trainer</small><span class="fw-bold small">@s.TrainerName</span></div>
+              <div class="col-6"><small class="text-muted d-block">Capacity</small><span class="fw-bold small">@s.BookedCount / @s.Capacity</span></div>
+              <div class="col-6"><small class="text-muted d-block">Start</small><span class="fw-bold small">@s.StartDate.ToString("dd MMM HH:mm")</span></div>
+              <div class="col-6"><small class="text-muted d-block">End</small><span class="fw-bold small">@s.EndDate.ToString("dd MMM HH:mm")</span></div>
+            </div>
+          </div>
+          <div class="card-footer bg-white border-0">
+            <div class="d-flex gap-2">
+              <a asp-action="Details" asp-route-id="@s.Id" class="btn btn-outline btn-sm flex-fill"><i class="bi bi-eye me-1"></i>View</a>
+              <a asp-action="Edit" asp-route-id="@s.Id" class="btn btn-outline btn-sm flex-fill"><i class="bi bi-pencil me-1"></i>Edit</a>
+              <a asp-action="Delete" asp-route-id="@s.Id" class="btn btn-outline btn-sm text-danger flex-fill"><i class="bi bi-trash me-1"></i>Delete</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</div>
+@section Scripts {
+<script>const a=document.getElementById("Alert");if(a)setTimeout(()=>{a.style.opacity="0";setTimeout(()=>a.remove(),500)},2500);</script>}

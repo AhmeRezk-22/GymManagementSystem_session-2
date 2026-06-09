@@ -1,0 +1,63 @@
+@{
+    ViewData["Title"] = "Session Schedule";
+}
+@if (TempData["SuccessMessage"] is not null)
+{
+    <div id="Alert" class="alert alert-success alert-dismissible fade show"><i class="bi bi-check-circle-fill me-2"></i>@TempData["SuccessMessage"]<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
+}
+@if (TempData["ErrorMessage"] is not null)
+{
+    <div id="Alert" class="alert alert-danger alert-dismissible fade show"><i class="bi bi-exclamation-triangle-fill me-2"></i>@TempData["ErrorMessage"]<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
+}
+<div class="container mt-4">
+  <header class="d-flex justify-content-between mb-4 align-items-center">
+    <div><h2 class="text-primary-color mb-0">Member Sessions</h2><p class="text-muted">Book and manage session attendance</p></div>
+    <a asp-action="Create" class="btn btn-fill fw-medium rounded-pill px-4 py-3"><i class="bi bi-plus-lg me-2"></i>Book Session</a>
+  </header>
+
+  <h5 class="mt-4 mb-3">Upcoming Sessions <span class="badge bg-light text-dark">Upcoming</span></h5>
+  <div class="row g-3">
+    @if (ViewBag.Upcoming != null)
+    {
+      @foreach (SessionListViewModel s in ViewBag.Upcoming)
+      {
+        <div class="col-md-4">
+          <div class="card border-0 shadow-sm">
+            <div class="card-body">
+              <h6 class="text-primary-color">@s.CategoryName</h6>
+              <p class="small text-muted">@s.Description</p>
+              <p class="small mb-1"><strong>Trainer:</strong> @s.TrainerName</p>
+              <p class="small mb-1"><strong>Capacity:</strong> @s.BookedCount / @s.Capacity</p>
+              <p class="small mb-1"><strong>Start:</strong> @s.StartDate.ToString("dd MMM HH:mm")</p>
+              <a asp-action="GetMembersForUpcomingSession" asp-route-sessionId="@s.Id" class="btn btn-outline btn-sm mt-2 w-100">View Bookings</a>
+            </div>
+          </div>
+        </div>
+      }
+    }
+  </div>
+
+  <h5 class="mt-5 mb-3">Ongoing Sessions <span class="badge bg-success text-white">Ongoing</span></h5>
+  <div class="row g-3">
+    @if (ViewBag.Ongoing != null)
+    {
+      @foreach (SessionListViewModel s in ViewBag.Ongoing)
+      {
+        <div class="col-md-4">
+          <div class="card border-0 shadow-sm border-success">
+            <div class="card-body">
+              <h6 class="text-success">@s.CategoryName</h6>
+              <p class="small text-muted">@s.Description</p>
+              <p class="small mb-1"><strong>Trainer:</strong> @s.TrainerName</p>
+              <p class="small mb-1"><strong>Capacity:</strong> @s.BookedCount / @s.Capacity</p>
+              <p class="small mb-1"><strong>Start:</strong> @s.StartDate.ToString("dd MMM HH:mm")</p>
+              <a asp-action="GetMembersForOngoingSessions" asp-route-sessionId="@s.Id" class="btn btn-outline-success btn-sm mt-2 w-100">Mark Attendance</a>
+            </div>
+          </div>
+        </div>
+      }
+    }
+  </div>
+</div>
+@section Scripts {
+<script>const a=document.getElementById("Alert");if(a)setTimeout(()=>{a.style.opacity="0";setTimeout(()=>a.remove(),500)},2500);</script>}

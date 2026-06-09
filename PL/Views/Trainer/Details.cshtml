@@ -1,0 +1,32 @@
+@using BLL.DTOs
+@model TrainerDto
+@{
+    ViewData["Title"] = "Trainer Details";
+}
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-7">
+      <div class="card shadow border-0">
+        <div class="card-header bg-primary-color text-white py-4 text-center">
+          <i class="bi bi-person-badge-fill display-4"></i>
+          <h3 class="mt-2">@Model.Name</h3>
+          <span class="badge bg-light text-dark">@Model.Specialties</span>
+        </div>
+        <div class="card-body p-4">
+          <div class="row g-3">
+            <div class="col-6"><div class="p-3 bg-light rounded"><small class="text-muted">Email</small><div class="fw-bold">@Model.Email</div></div></div>
+            <div class="col-6"><div class="p-3 bg-light rounded"><small class="text-muted">Phone</small><div class="fw-bold">@Model.Phone</div></div></div>
+            <div class="col-6"><div class="p-3 bg-light rounded"><small class="text-muted">Gender</small><div class="fw-bold">@Model.Gender</div></div></div>
+            <div class="col-6"><div class="p-3 bg-light rounded"><small class="text-muted">Date of Birth</small><div class="fw-bold">@Model.DateOfBirth.ToString("dd MMM yyyy")</div></div></div>
+            <div class="col-6"><div class="p-3 bg-light rounded"><small class="text-muted">Hire Date</small><div class="fw-bold">@Model.HireDate.ToString("dd MMM yyyy")</div></div></div>
+            <div class="col-6"><div class="p-3 bg-light rounded"><small class="text-muted">City</small><div class="fw-bold">@Model.City</div></div></div>
+          </div>
+        </div>
+        <div class="card-footer bg-white border-0 p-4 d-flex gap-2">
+          <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline flex-fill"><i class="bi bi-pencil me-1"></i>Edit</a>
+          <a asp-action="Index" class="btn btn-outline flex-fill"><i class="bi bi-arrow-left me-1"></i>Back</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

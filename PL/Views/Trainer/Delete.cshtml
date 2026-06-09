@@ -1,0 +1,22 @@
+@{
+    ViewData["Title"] = "Delete Trainer";
+}
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card p-5 shadow text-center">
+        <i class="bi bi-exclamation-triangle-fill text-danger display-3 mb-3"></i>
+        <p class="fs-4 text-primary-color mb-2">Delete <strong>@ViewBag.TrainerName</strong>?</p>
+        <div class="alert alert-warning text-start"><strong>Warning!</strong> This cannot be undone. Trainers with upcoming sessions cannot be deleted.</div>
+        <form asp-action="DeleteConfirmed" method="post" class="mt-4">
+          @Html.AntiForgeryToken()
+          <input type="hidden" name="id" value="@ViewBag.TrainerId" />
+          <div class="d-flex gap-3">
+            <a asp-action="Index" class="btn btn-outline flex-fill"><i class="bi bi-x me-1"></i>No</a>
+            <button type="submit" class="btn btn-danger flex-fill"><i class="bi bi-trash me-1"></i>Yes, Delete</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

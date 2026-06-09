@@ -1,0 +1,77 @@
+@model HealthRecordViewModel
+@{
+    ViewData["Title"] = "Health Record";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-primary-color text-white text-center py-4">
+                    <i class="bi bi-heart-pulse-fill display-5 mb-2"></i>
+                    <h3 class="mb-0">Health Record</h3>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="card border-0 bg-light p-4 h-100">
+                                <div class="d-flex align-items-center mb-2">
+                                    <div class="bg-primary-color rounded-circle p-2 me-3"
+                                         style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;">
+                                        <span class="text-white fw-bold">H</span>
+                                    </div>
+                                    <h6 class="text-muted mb-0">Height</h6>
+                                </div>
+                                <h4 class="text-primary-color mb-0">@Model.Height <small>cm</small></h4>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card border-0 bg-light p-4 h-100">
+                                <div class="d-flex align-items-center mb-2">
+                                    <div class="bg-primary-color rounded-circle p-2 me-3"
+                                         style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;">
+                                        <span class="text-white fw-bold">W</span>
+                                    </div>
+                                    <h6 class="text-muted mb-0">Weight</h6>
+                                </div>
+                                <h4 class="text-primary-color mb-0">@Model.Weight <small>kg</small></h4>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card border-0 bg-light p-4 h-100">
+                                <div class="d-flex align-items-center mb-2">
+                                    <i class="bi bi-droplet-fill text-danger fs-4 me-3"></i>
+                                    <h6 class="text-muted mb-0">Blood Type</h6>
+                                </div>
+                                <h4 class="text-primary-color mb-0">@Model.BloodType</h4>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card border-0 bg-light p-4 h-100">
+                                <div class="d-flex align-items-center mb-2">
+                                    <i class="bi bi-calendar-check text-primary fs-4 me-3"></i>
+                                    <h6 class="text-muted mb-0">Last Updated</h6>
+                                </div>
+                                <h5 class="text-primary-color mb-0">@Model.LastUpdate.ToString("dd MMM yyyy")</h5>
+                            </div>
+                        </div>
+                        @if (!string.IsNullOrEmpty(Model.Note))
+                        {
+                            <div class="col-12">
+                                <div class="card border-0 bg-light p-4">
+                                    <h6 class="text-muted mb-2">Notes</h6>
+                                    <p class="mb-0">@Model.Note</p>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+                <div class="card-footer bg-white border-0 p-4">
+                    <a asp-action="Index" class="btn btn-outline">
+                        <i class="bi bi-arrow-left me-1"></i> Back to Members
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

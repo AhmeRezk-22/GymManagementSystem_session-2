@@ -1,0 +1,34 @@
+@model CreateBookingViewModel
+@{
+    ViewData["Title"] = "Book Session";
+}
+<div class="container mt-4">
+  <header class="mb-4"><h3 class="text-primary-color">Book a Session</h3></header>
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card shadow-sm border-0">
+        <div class="card-body p-4">
+          <form asp-action="Create" method="post">
+            @Html.AntiForgeryToken()
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+            <div class="mb-3">
+              <label asp-for="MemberId" class="form-label fw-semibold">Member <span class="text-danger">*</span></label>
+              <select asp-for="MemberId" class="form-select" asp-items="ViewBag.Members"><option value="">-- Select Member --</option></select>
+              <span asp-validation-for="MemberId" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+              <label asp-for="SessionId" class="form-label fw-semibold">Session (Upcoming Only) <span class="text-danger">*</span></label>
+              <select asp-for="SessionId" class="form-select" asp-items="ViewBag.Sessions"><option value="">-- Select Session --</option></select>
+              <span asp-validation-for="SessionId" class="text-danger"></span>
+            </div>
+            <div class="d-flex justify-content-between mt-4">
+              <a asp-action="Index" class="btn btn-outline"><i class="bi bi-arrow-left me-1"></i>Cancel</a>
+              <button type="submit" class="btn btn-fill"><i class="bi bi-calendar-check me-1"></i>Book</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }
